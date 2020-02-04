@@ -1,9 +1,7 @@
 # pronotepy
 Welcome to the pronotepy wiki!
 ## Installation
-1. clone this repository
-2. run `pip install -r requirements.txt`
-3. hope that i didn't make changes and didn't document them
+Install using pip: `pip install pronotepy`
 
 ## Usage
 Here is an example script (example.py):
