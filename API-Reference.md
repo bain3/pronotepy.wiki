@@ -82,6 +82,10 @@ the description of the homework
 
 if the homework is marked done
 
+`date` - ***datetime.date***
+
+deadline
+
 
 
 ### `IncorrectJson`
