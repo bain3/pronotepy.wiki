@@ -1,7 +1,11 @@
-# pronotepy
-Welcome to the pronotepy wiki!
+<h1 align=center>pronotepy</h1>
+
+<p align=center>Welcome to the pronotepy wiki!</p>
+
 ## Installation
-Install using pip: `pip install pronotepy`
+**Install from pypi using pip: `pip install pronotepy`** or:
+1. ~~clone this repository~~
+2. ~~run `pip install .` in the root directory~~
 
 ## Usage
 Here is an example script (example.py):
@@ -27,4 +31,4 @@ if client.login('demonstration', 'pronotevs'):  # login() returns bool that sign
             print(f'{grade.grade}/{grade.out_of}')  # print out the grade in this style: 20/20
 ```
 
-For any extra details, please consult the API Reference
+For any extra details, please see the [API Reference](https://github.com/bain3/pronotepy/wiki/API-Reference)
