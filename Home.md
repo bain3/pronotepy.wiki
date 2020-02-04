@@ -3,7 +3,9 @@
 <p align=center>Welcome to the pronotepy wiki!</p>
 
 ## Installation
-**Install from pypi using pip: `pip install pronotepy`** or:
+**Stable**
+Install from pypi using pip: `pip install pronotepy` 
+**Latest**
 1. ~~clone this repository~~
 2. ~~run `pip install .` in the root directory~~
 
