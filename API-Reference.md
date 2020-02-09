@@ -125,11 +125,23 @@ if it is a pedagogical outing
 
 starting time of the lesson
 
+`group_name` - ***str***
 
+Name of the group. None if the lesson is not in groups
+
+`student_class` - ***StudentClass***
+
+The class object of the students that are in the lesson. (teacher only)
+
+`normal` - ***bool***
+
+True if the lesson is normal (no outgoing, the teacher is present, isn't a detention, etc...)
 
 #### `absences()`
 
 Teachers only. Get the absences from the lesson.
+
+
 ### `Period`
 
 Represents a period of the school year. You shouldn't have to create this class manually.
@@ -150,12 +162,11 @@ date on which the period starts
 
 date on which the period ends
 
-
-
-#### `averages()`
+`averages` - ***List[Subject]***
 
 Get averages from the period.
-#### `grades()`
+
+`grades` - ***List[Grade]***
 
 Get grades from the period.
 ### `StudentClass`
@@ -239,6 +250,11 @@ Logs in the user.
 - `username : Username`
 
 - `password : Password`
+
+#### `keep_alive()`
+
+Returns a context manager to keep the connection alive. When inside the context manager,
+it sends a "Presence" packet to the server after 5 minutes of inactivity from another thread.
 
 ### `ClientStudent`
 
