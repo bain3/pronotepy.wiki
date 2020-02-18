@@ -1,18 +1,64 @@
 # `pronotepy`
+No docs yet.
 
-Sorry guys, but my brain just doesn't want to use sphinx. So here you have my best attempt at making an API Reference.
-
-## `dataClasses`
-
-No docs written yet.
-
-### `Absences`
+## `Absences`
 
 Teachers only. Represents the absences in a class.
-### `DataError`
+## `Client`
+
+A PRONOTE client.
+
+`start_day` - ***datetime.datetime***
+
+The first day of the school year
+
+`week` - ***int***
+
+the current week of the school year
+
+
+
+### `current_periods()`
+
+Get the current period(s).
+### `homework()`
+
+Get homework between two given points.
+#### Parameters
+
+- `date_from : The first date.`
+
+- `date_to : The second date.`
+
+### `keep_alive()`
+
+Returns a context manager to keep the connection alive. When inside the context manager,
+it sends a "Presence" packet to the server after 5 minutes of inactivity from another thread.
+### `lessons()`
+
+Gets all lessons in a given timespan.
+#### Parameters
+
+- `date_from : The first date.`
+
+- `date_to : The second date.`
+
+### `login()`
+
+Logs in the user.
+#### Parameters
+
+- `username : Username`
+
+- `password : Password`
+
+### `periods()`
+
+Get all of the periods of the year.
+## `DataError`
 
 Base exception for any errors made by creating or manipulating data classes.
-### `Grade`
+## `Grade`
 
 Represents a grade. You shouldn't have to create this class manually.
 
@@ -60,9 +106,13 @@ the lowest grade of the test
 
 the coefficient of the grade
 
+`comment` - ***str***
+
+comment of the teacher
 
 
-### `Homework`
+
+## `Homework`
 
 Represents a homework. You shouldn't have to create this class manually.
 
@@ -88,10 +138,17 @@ deadline
 
 
 
-### `IncorrectJson`
+### `set_done()`
+
+Sets the status of the homework.
+#### Parameters
+
+- `status : The status to which to change`
+
+## `IncorrectJson`
 
 Bad json
-### `Lesson`
+## `Lesson`
 
 Represents a lesson with a given time. You shouldn't have to create this class manually.
 
@@ -127,22 +184,23 @@ starting time of the lesson
 
 `group_name` - ***str***
 
-Name of the group. None if the lesson is not in groups
+Name of the group.
 
 `student_class` - ***StudentClass***
 
-The class object of the students that are in the lesson. (teacher only)
+Teachers only. Class of the students
 
 `normal` - ***bool***
 
-True if the lesson is normal (no outgoing, the teacher is present, isn't a detention, etc...)
+true if the lesson is "normal". No prof. absent etc.
 
-#### `absences()`
+`absences` - ***Absences***
 
-Teachers only. Get the absences from the lesson.
+Teachers only. Absence class for this lesson
 
 
-### `Period`
+
+## `Period`
 
 Represents a period of the school year. You shouldn't have to create this class manually.
 
@@ -162,18 +220,43 @@ date on which the period starts
 
 date on which the period ends
 
-`averages` - ***List[Subject]***
-
-Get averages from the period.
-
 `grades` - ***List[Grade]***
 
-Get grades from the period.
-### `StudentClass`
+Grades from the period
 
-No docs written yet.
+`averages` - ***List[Subject]***
 
-### `Subject`
+List of subjects with the average and class_average attribute set.
+
+
+
+## `Student`
+
+Represents a class of students
+`id` - ***str***
+
+ID of the class
+
+`name` - ***str***
+
+name of the class
+
+
+
+## `StudentClass`
+
+Represents a class of students
+`id` - ***str***
+
+ID of the class
+
+`name` - ***str***
+
+name of the class
+
+
+
+## `Subject`
 
 Represents a subject. You shouldn't have to create this class manually.
 
@@ -215,111 +298,20 @@ the default maximum amount of points
 
 
 
-### `Util`
+## `Util`
 
 Utilities for the API wrapper
-#### `get()`
+### `get()`
 
 Gets items from the list with the attributes specified.
 
-##### Parameters
+#### Parameters
 
 - `iterable : The iterable to loop over`
 
-## `pronoteAPI`
+### `prepare_json()`
 
-No docs written yet.
-
-### `Client`
-
-A base PRONOTE client.
-#### `lessons()`
-
-Gets all lessons in a given timespan.
-##### Parameters
-
-- `date_from : The first date.`
-
-- `date_to : The second date.`
-
-#### `login()`
-
-Logs in the user.
-##### Parameters
-
-- `username : Username`
-
-- `password : Password`
-
-#### `keep_alive()`
-
-Returns a context manager to keep the connection alive. When inside the context manager,
-it sends a "Presence" packet to the server after 5 minutes of inactivity from another thread.
-
-### `ClientStudent`
-
-PRONOTE client for student accounts.
-
-`periods_` - ***str***
-
-Periods.
+Prepares json for the data class.
 
 
-
-#### `homework()`
-
-Get homework between two given points.
-##### Parameters
-
-- `date_from : The first date.`
-
-- `date_to : The second date.`
-
-#### `lessons()`
-
-Gets all lessons in a given timespan.
-##### Parameters
-
-- `date_from : The first date.`
-
-- `date_to : The second date.`
-
-#### `login()`
-
-Logs in the user.
-##### Parameters
-
-- `username : Username`
-
-- `password : Password`
-
-#### `periods()`
-
-Get all of the periods of the year.
-### `ClientTeacher`
-
-Teacher client. Not many uses yet.
-#### `lessons()`
-
-Gets all lessons in a given timespan.
-##### Parameters
-
-- `date_from : The first date.`
-
-- `date_to : The second date.`
-
-#### `login()`
-
-Logs in the user.
-##### Parameters
-
-- `username : Username`
-
-- `password : Password`
-
-### `PronoteAPIError`
-
-Base exception for any pronote api errors
-
-***
-Created by the horrible autodoc that i made, beacuse i didn't know how to use sphinx.
+Created by the horrible auto-doc that i made, because i didn't know how to use sphinx.
