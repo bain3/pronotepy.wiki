@@ -12,6 +12,8 @@ Install from pypi using pip: `pip install pronotepy`
 1. ~~clone this repository~~
 2. ~~run `pip install .` in the root directory~~
 
+I cannot assure that the latest version will be working.
+
 ## Usage
 Here is an example script (example.py):
 ```python
